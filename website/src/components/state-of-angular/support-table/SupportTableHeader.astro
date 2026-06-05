@@ -1,0 +1,14 @@
+---
+import SupportTableCell from "./SupportTableCell.astro";
+
+const { columns = ["Supported?", "Case", "References"] } = Astro.props;
+---
+
+<div
+  class="col-span-full grid grid-cols-subgrid border-b border-zinc-800"
+  role="row"
+>
+  <SupportTableCell col="support" isHeader>{columns[0]}</SupportTableCell>
+  <SupportTableCell col="case" isHeader>{columns[1]}</SupportTableCell>
+  <SupportTableCell col="refs" isHeader>{columns[2]}</SupportTableCell>
+</div>

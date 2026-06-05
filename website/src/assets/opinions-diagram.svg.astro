@@ -1,0 +1,110 @@
+---
+const origin = { x: 72, y: 190 };
+const axisGap = 10;
+
+const react = {
+  x: origin.x + axisGap,
+  y: 40,
+  width: 40,
+  height: origin.y - axisGap - 40,
+};
+const angular = {
+  x: origin.x + axisGap,
+  y: origin.y - axisGap - 34,
+  width: 310,
+  height: 34,
+};
+---
+
+<svg
+  class="text-handwritten text-zinc-100"
+  viewBox="0 0 450 225"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="opinions-diagram-title"
+>
+  <title id="opinions-diagram-title">
+    React offers high guidance with a small surface area. Angular covers a large
+    surface area with less guidance.
+  </title>
+
+  <defs>
+    <marker
+      id="opinions-axis-arrow"
+      viewBox="0 0 10 10"
+      refX="8"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"></path>
+    </marker>
+  </defs>
+
+  <rect
+    x={react.x}
+    y={react.y}
+    width={react.width}
+    height={react.height}
+    rx="10"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="2.5"></rect>
+
+  <rect
+    x={angular.x}
+    y={angular.y}
+    width={angular.width}
+    height={angular.height}
+    rx="10"
+    fill="none"
+    stroke="#f87171"
+    stroke-width="2.5"></rect>
+
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <line
+      x1={origin.x}
+      y1={origin.y}
+      x2={origin.x}
+      y2="28"
+      marker-end="url(#opinions-axis-arrow)"></line>
+    <line
+      x1={origin.x}
+      y1={origin.y}
+      x2="410"
+      y2={origin.y}
+      marker-end="url(#opinions-axis-arrow)"></line>
+  </g>
+
+  <text
+    x={origin.x}
+    y="16"
+    text-anchor="middle"
+    fill="currentColor"
+    font-size="18">Guidance</text
+  >
+
+  <text
+    x="375"
+    y={origin.y + 28}
+    text-anchor="middle"
+    fill="currentColor"
+    font-size="18">Surface Area</text
+  >
+
+  <text
+    x={react.x + react.width + 12}
+    y={react.y + react.height / 2 + 6}
+    fill="#38bdf8"
+    font-size="20">React</text
+  >
+
+  <text
+    x={angular.x + angular.width - 8}
+    y={angular.y - 10}
+    text-anchor="end"
+    fill="#f87171"
+    font-size="20">Angular</text
+  >
+</svg>

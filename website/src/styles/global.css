@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+    --font-handwritten: "Segoe Print", "Bradley Hand", Chilanka, TSCu_Comic, casual,
+        cursive;
+}
+
+@utility text-handwritten {
+    font-family: var(--font-handwritten);
+}
+
+@layer components {
+    .prose {
+        * {
+            overscroll-behavior-x: none;
+            overflow-y: clip;
+        }
+
+        @apply text-zinc-300;
+
+        & > * + * {
+            @apply mt-4;
+        }
+
+        h1 {
+            @apply text-3xl font-semibold tracking-tight text-white;
+        }
+
+        h2 {
+            @apply mt-12 border-t border-zinc-800 pt-10 text-xl font-semibold tracking-tight text-white;
+        }
+
+        h3 {
+            @apply mt-8 text-lg font-medium text-zinc-100;
+        }
+
+        h2 + h3 {
+            @apply mt-4;
+        }
+
+        h4 {
+            @apply mt-6 text-base font-medium text-zinc-100;
+        }
+
+        p {
+            @apply text-sm leading-relaxed text-zinc-400;
+        }
+
+        a {
+            @apply text-sky-400 underline-offset-4 hover:underline;
+        }
+
+        strong {
+            @apply font-semibold text-zinc-200;
+        }
+
+        em {
+            @apply italic;
+        }
+
+        ul {
+            @apply list-disc pl-5;
+        }
+
+        ol {
+            @apply list-decimal pl-5;
+        }
+
+        :where(ul, ol) {
+            @apply text-sm leading-relaxed text-zinc-400;
+        }
+
+        li {
+            @apply mt-1.5 pl-1;
+        }
+
+        li > :where(ul, ol) {
+            @apply mt-2;
+        }
+
+        li > :where(p) {
+            @apply mt-2;
+        }
+
+        code {
+            @apply rounded bg-zinc-900 px-1 py-0.5 font-mono text-[0.875em] text-zinc-300;
+        }
+
+        pre {
+            @apply overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900/80 p-4 text-sm leading-relaxed text-zinc-300;
+        }
+
+        pre code {
+            @apply bg-transparent p-0 text-inherit;
+        }
+
+        .highlighted-word {
+            @apply rounded-sm bg-sky-500/20 px-0.5 text-sky-300;
+        }
+
+        blockquote {
+            @apply border-l-2 border-zinc-700 pl-4 text-zinc-400 italic;
+        }
+
+        hr {
+            @apply my-10 border-zinc-800;
+        }
+    }
+}

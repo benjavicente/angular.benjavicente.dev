@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+  "aria-label"?: string;
+}
+
+const { class: className = "", "aria-label": ariaLabel = "Support matrix" } =
+  Astro.props;
+const gridClass = [
+  "col-span-full mt-3 grid min-w-0 grid-cols-subgrid items-start overflow-x-auto rounded-lg border border-zinc-800 text-left text-sm text-zinc-300",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={gridClass} role="grid" {...ariaLabel ? { "aria-label": ariaLabel } : {}}>
+  <slot />
+</div>

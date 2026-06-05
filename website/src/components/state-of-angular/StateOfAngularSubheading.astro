@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  /** First block under a section heading vs later subsections. */
+  spacing?: "tight" | "section";
+}
+
+const { title, spacing = "section" } = Astro.props;
+const margin = spacing === "tight" ? "mt-2" : "mt-4";
+---
+
+<h3 class:list={[margin, "text-lg font-medium text-zinc-100"]}>{title}</h3>

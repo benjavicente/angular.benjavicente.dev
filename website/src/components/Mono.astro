@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<code
+  class:list={[
+    "font-mono text-[0.9375em] text-[color-mix(in_oklab,currentColor_78%,transparent)]",
+    className,
+  ]}><slot /></code
+>

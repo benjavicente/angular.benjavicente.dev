@@ -1,0 +1,14 @@
+{
+  "name": "angular-benjavicente-dev",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter website dev",
+    "build": "pnpm --filter website build",
+    "formatting:test-oxfmt": "pnpm --filter @examples/formatting run test:oxfmt",
+    "linting:lint": "pnpm --filter @examples/linting run lint"
+  },
+  "devDependencies": {
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:"
+  }
+}

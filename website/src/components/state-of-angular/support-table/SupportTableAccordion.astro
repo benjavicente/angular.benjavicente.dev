@@ -1,0 +1,36 @@
+---
+interface Props {
+  open?: boolean;
+}
+
+const { open = false } = Astro.props;
+---
+
+<details
+  class="accordion-subgrid group/accordion col-span-full grid min-w-0 grid-cols-subgrid items-start text-left text-sm text-zinc-300"
+  open={open ? true : undefined}
+>
+  <summary
+    class="col-span-full flex cursor-pointer list-none items-center gap-2 border-b border-zinc-800 px-3 py-2 outline-offset-2 select-none group-not-open/accordion:opacity-70 hover:opacity-100 [&::-webkit-details-marker]:hidden [&::marker]:hidden"
+  >
+    <svg
+      class="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-transform group-open/accordion:rotate-90"
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M4.5 2L9 6l-4.5 4V2z"></path>
+    </svg>
+    <span class="min-w-0"><slot name="summary" /></span>
+  </summary>
+  <slot />
+</details>
+
+<style>
+  @supports selector(details::details-content) {
+    /* Chrome's internal details content box can break subgrid descendants. */
+    details.accordion-subgrid[open]::details-content {
+      display: contents;
+    }
+  }
+</style>

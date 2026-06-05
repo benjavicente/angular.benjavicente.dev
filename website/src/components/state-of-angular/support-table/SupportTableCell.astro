@@ -1,0 +1,25 @@
+---
+export type SupportColumn = "case" | "support" | "refs";
+
+interface Props {
+  col: SupportColumn;
+  /** Header row styling (Case / Supported? / References). */
+  isHeader?: boolean;
+  class?: string;
+}
+
+const { col, isHeader = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "min-w-0 px-3 py-2",
+    isHeader && "bg-zinc-900/80 text-xs font-semibold uppercase tracking-wide text-zinc-400",
+    !isHeader && col === "case" && "text-zinc-200",
+    !isHeader && col === "support" && "whitespace-nowrap",
+    !isHeader && col === "refs" && "text-zinc-400",
+    className,
+  ]}
+>
+  <slot />
+</div>

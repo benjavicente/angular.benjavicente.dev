@@ -1,0 +1,14 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const { frontmatter } = Astro.props as { frontmatter: Record<string, unknown> };
+
+const title = frontmatter.title as string;
+if (!title) {
+  throw new Error("MarkdownLayout: Title is required");
+}
+---
+
+<BaseLayout title={title} class="prose max-w-4xl">
+  <slot />
+</BaseLayout>

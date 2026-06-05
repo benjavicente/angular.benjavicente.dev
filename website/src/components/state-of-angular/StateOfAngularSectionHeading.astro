@@ -1,0 +1,17 @@
+---
+import { slugifyForId } from "./slug-for-id";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const id = slugifyForId(title);
+---
+
+<h2
+  id={id}
+  class="mt-12 border-t border-zinc-800 pt-10 text-xl font-semibold text-white"
+>
+  {title}
+</h2>

@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a">;
+
+const props = Astro.props as Props;
+const {
+  class: className,
+  href,
+  target: targetProp,
+  rel: relProp,
+  ...rest
+} = props;
+
+const hrefStr = typeof href === "string" ? href : "";
+const isExternal = /^https?:\/\//i.test(hrefStr);
+const target = targetProp ?? (isExternal ? "_blank" : undefined);
+const rel =
+  relProp ?? (target === "_blank" ? "noopener noreferrer" : undefined);
+---
+
+<a
+  class:list={["text-sky-400 underline-offset-4 hover:underline", className]}
+  href={href}
+  target={target}
+  rel={rel}
+  {...rest}><slot /></a>

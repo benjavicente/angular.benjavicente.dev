@@ -1,0 +1,17 @@
+---
+interface Props {
+  muted?: boolean;
+}
+
+const { muted = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    "col-span-full grid grid-cols-subgrid items-start border-b border-zinc-800",
+    muted && "bg-zinc-950/50",
+  ]}
+  role="row"
+>
+  <slot />
+</div>

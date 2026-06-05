@@ -1,0 +1,13 @@
+<section class="probe">
+  @if(show()){
+  <ul class="list">
+    @for(it of items();track it.id){
+    <li (click)="onRowClick()" [attr.data-id]="it.id">{{it.label}}</li>
+    }@empty{
+    <li>empty</li>
+    }
+  </ul>
+  }@else{
+  <p>hidden</p>
+  }
+</section>

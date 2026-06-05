@@ -1,0 +1,33 @@
+---
+import type { SupportKind } from "./support-table-types";
+
+interface Props {
+  kind: SupportKind;
+}
+
+const { kind } = Astro.props;
+
+const label: Record<SupportKind, string> = {
+  yes: "Yes",
+  no: "No",
+  mostly: "Mostly",
+  partial: "Partial",
+  experimental: "Experimental",
+  strong: "Strong",
+  improving: "Improving",
+  weak: "Weak",
+};
+
+const toneClass: Record<SupportKind, string> = {
+  yes: "font-medium text-emerald-400/90",
+  no: "font-medium text-rose-400/90",
+  mostly: "font-medium text-teal-400/90",
+  partial: "font-medium text-amber-400/90",
+  experimental: "font-medium text-violet-400/90",
+  strong: "font-medium text-emerald-400/90",
+  improving: "font-medium text-teal-400/90",
+  weak: "font-medium text-rose-400/90",
+};
+---
+
+<span class:list={[toneClass[kind]]}>{label[kind]}</span>

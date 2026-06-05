@@ -1,0 +1,961 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import * as Soa from "../components/state-of-angular";
+import A from "../components/A.astro";
+import Mono from "../components/Mono.astro";
+---
+
+<BaseLayout
+  title="State of Angular"
+  description="Notes on tooling and ecosystem topics relevant to Angular developers."
+  class="max-w-4xl grid min-w-0 grid-cols-[auto_minmax(0,2fr)_minmax(0,3fr)] gap-y-4 *:col-span-full"
+>
+  <Soa.Title title="State of Angular" />
+  <Soa.Paragraph>
+    Opinionated compilation of the Angular ecosystem.
+  </Soa.Paragraph>
+  <Soa.Paragraph>
+    The items here are split into tools for checking code, fast code iteration,
+    and simplifying the development process. The “baseline” for comparison is
+    the other big frameworks: React, Vue, Svelte, and Solid, and the intent is
+    to focus more on modern and faster tools like the OXC
+    ecosystem.
+  </Soa.Paragraph>
+
+  <Soa.SectionHeading title="Check" />
+
+  <Soa.Paragraph>
+    Tools that provide fast code feedback.
+  </Soa.Paragraph>
+
+  <Soa.Paragraph>
+    See <A href="https://oxc.rs/compatibility.html"
+      >Oxlint & Oxfmt compatibility</A
+    > table for the entire OXC ecosystem.
+  </Soa.Paragraph>
+
+  <Soa.Paragraph>
+    For some integration with Nx, see <A
+      href="https://github.com/nrwl/nx/issues/35111"
+      >Tracking Issue for enhancements to Nx from Analog v2 -> v3 upgrade
+      lessons learned</A
+    >.
+  </Soa.Paragraph>
+
+  <Soa.Subheading title="Oxfmt" spacing="tight" />
+  <Soa.Paragraph>
+    Really fast code formatting. See their <A
+      href="https://oxc.rs/docs/guide/usage/linter/quickstart.html"
+      >quickstart guide</A
+    >.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case"
+        ><Mono>template</Mono> in <Mono>{"@Component(...)"}</Mono></Soa.Cell
+      >
+      <Soa.Cell col="refs">
+        Introduced in
+        <A href="https://github.com/oxc-project/oxc/pull/20676">#20676</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case"
+        ><Mono>styles</Mono> in <Mono>{"@Component(...)"}</Mono></Soa.Cell
+      >
+      <Soa.Cell col="refs">
+        Introduced in
+        <A href="https://github.com/oxc-project/oxc/pull/20676">#20676</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case"><Mono>*.component.html</Mono> files</Soa.Cell>
+      <Soa.Cell col="refs"> Using Prettier under the hood </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case"
+        >Plain <Mono>*.html</Mono> as Angular
+        <br />
+        (following <A
+          href="https://angular.dev/style-guide#use-the-same-file-name-for-a-components-typescript-template-and-styles"
+          >new styleguide</A
+        >)
+      </Soa.Cell>
+
+      <Soa.Cell col="refs">
+        No overrides support, see
+        <A href="https://github.com/oxc-project/oxc/issues/17852">oxc#17852</A>
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.Subheading title="Oxlint" />
+  <Soa.Paragraph>
+    Fast code linting with ESLint JS plugin support. See their <A
+      href="https://oxc.rs/docs/guide/usage/linter/quickstart.html"
+      >quickstart guide</A
+    >.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="mostly" /></Soa.Cell>
+      <Soa.Cell col="case"
+        ><Mono
+          >@angular-eslint<wbr /><span class="whitespace-nowrap"
+            >/eslint-plugin</span
+          ></Mono
+        ></Soa.Cell
+      >
+      <Soa.Cell col="refs">
+        <A href="https://oxc.rs/docs/guide/usage/linter/js-plugins.html"
+          >Oxlint JS plugins</A
+        >,
+        <A
+          href="https://github.com/angular-eslint/angular-eslint/discussions/2062"
+          >angular-eslint#2062</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Accordion>
+      <Fragment slot="summary"
+        >Per-rule <Mono>@angular-eslint/eslint-plugin</Mono> support (20 rules)</Fragment
+      >
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/component-selector</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/contextual-lifecycle</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/directive-selector</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-developer-preview</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed"
+          >Type-Aware rule, requires <Mono>parserServices</Mono> — <A
+            href="https://github.com/oxc-project/oxc/issues/19962">oxc#19962</A
+          ></Soa.Cell
+        >
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-empty-lifecycle-method</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-experimental</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed"
+          >Type-Aware rule, requires <Mono>parserServices</Mono> — <A
+            href="https://github.com/oxc-project/oxc/issues/19962">oxc#19962</A
+          ></Soa.Cell
+        >
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-input-rename</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-inputs-metadata-property</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-output-native</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-output-on-prefix</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-output-rename</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-outputs-metadata-property</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/no-uncalled-signals</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed"
+          >Type-Aware rule, requires <Mono>parserServices</Mono> — <A
+            href="https://github.com/oxc-project/oxc/issues/19962">oxc#19962</A
+          ></Soa.Cell
+        >
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/prefer-inject</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/prefer-on-push-component-change-detection</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="partial" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/prefer-signals</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed"
+          >Mostly AST-only, requires type checking for signal factories</Soa.Cell
+        >
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/prefer-standalone</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/relative-url-prefix</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/use-lifecycle-interface</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+      <Soa.Row>
+        <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+        <Soa.Cell col="case"
+          ><Mono
+            >@angular-eslint<wbr /><span class="whitespace-nowrap"
+              >/use-pipe-transform-interface</span
+            ></Mono
+          ></Soa.Cell
+        >
+        <Soa.Cell col="refs" class="text-xs leading-relaxed" />
+      </Soa.Row>
+    </Soa.Accordion>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case"
+        ><Mono
+          >@angular-eslint<wbr /><span class="whitespace-nowrap"
+            >/eslint-plugin-template</span
+          ></Mono
+        ></Soa.Cell
+      >
+      <Soa.Cell col="refs">
+        Needs template parser pipeline - <A
+          href="https://github.com/oxc-project/oxc/issues/15761">oxc#15761</A
+        > - <A href="https://github.com/oxc-project/oxc/discussions/21936"
+          >oxc#21936</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case"><Mono>@smarttools/eslint-plugin-rxjs</Mono></Soa.Cell
+      >
+      <Soa.Cell col="refs">
+        Type-Aware rule, requires parserServices - <A
+          href="https://github.com/oxc-project/oxc/issues/19962">oxc#19962</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support">
+        <Soa.Level kind="no" />
+      </Soa.Cell>
+      <Soa.Cell col="case">Type-aware linting</Soa.Cell>
+      <Soa.Cell col="refs">
+        <A
+          href="https://oxc.rs/docs/guide/usage/linter/type-aware.html#typescript-compatibility"
+          >Requires TS 7+</A
+        > - Angular does not support the new TS compiler - Angular <A
+          href="https://angular.dev/reference/versions#actively-supported-versions"
+          >version compatibility</A
+        > - <A href="https://github.com/angular/angular/issues/61634"
+          >angular#61634</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://eslint.org/docs/latest/use/suppressions"
+          >Bulk suppressions</A
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs">
+        <A href="https://github.com/oxc-project/oxc/issues/10549">oxc#10549</A>
+        - <A href="https://github.com/oxc-project/oxc/pull/19328">oxc#19328</A>
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.Subheading title="Vitest" />
+  <Soa.Paragraph>
+    Feature-rich test runner that speaks Vite. See their <A
+      href="https://vitest.dev/guide">guide</A
+    > for more details.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        Native <Mono>@angular/build:unit-test</Mono>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Angular v21+ -
+        <A href="https://angular.dev/guide/testing/migrating-to-vitest"
+          >Angular docs</A
+        > -
+        <A
+          href="https://analogjs.org/docs/features/testing/overview#angular-support-for-vitest"
+        >
+          Limitations
+        </A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        Analog <Mono>@analogjs/vitest-angular</Mono>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Angular v17+ - <A
+          href="https://analogjs.org/docs/features/testing/vitest">Setup docs</A
+        > - Can be slower than native
+      </Soa.Cell>
+    </Soa.Row>
+
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://testing-library.com/">Testing Library</A> support
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A
+          href="https://testing-library.com/docs/angular-testing-library/version-compatibility/"
+          >Version compatibility</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://vitest.dev/guide/browser/#limitations">Browser mode</A> support
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A
+          href="https://angular.dev/guide/testing/migrating-to-vitest#5-configure-browser-mode-optional"
+          >Native Angular</A
+        > - <A href="https://analogjs.org/docs/features/testing/vitest"
+          >Via Analog</A
+        > - <A
+          href="https://github.com/vitest-community/vitest-browser-angular"
+        >
+          <Mono>vitest-browser-angular</Mono>
+        </A>
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.Subheading title="Storybook" />
+  <Soa.Paragraph>
+    Framework for documenting and testing (with Vitest) UI components.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        Webpack via <Mono>@storybook/angular</Mono>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://storybook.js.org/docs/get-started/frameworks/angular"
+          >Angular framework docs</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
+      <Soa.Cell col="case">
+        Vite via <Mono>@analogjs/storybook-angular</Mono>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://analogjs.org/docs/integrations/storybook"
+          >Storybook with Vite integration guide</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">
+        Vite via <Mono>@storybook/angular-vite</Mono>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Not merged, see
+        <A href="https://github.com/storybookjs/storybook/issues/34012"
+          >storybook#34012</A
+        > and <A href="https://github.com/storybookjs/storybook/pull/34202"
+          >storybook#34202</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.SectionHeading title="Iterate" />
+
+  <Soa.Paragraph>
+    Systems and capabilities to allow fast iteration and development of Angular
+    code.
+  </Soa.Paragraph>
+
+  <Soa.Subheading title="Hot Module Replacement" spacing="tight" />
+  <Soa.Paragraph>
+    Hot Module Replacement (HMR) allows you to update your application code in
+    real-time without reloading the page.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case"> Stylesheet HMR </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Requires new Vite-based build system - Angular v19.0+
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case"> Component HTML </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Requires new Vite-based build system - Angular v19.1+
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">Component class</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Considered not viable -
+        <A href="https://github.com/angular/angular/issues/62782"
+          >angular#62782</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.Subheading title="Vite server" />
+  <Soa.Paragraph>
+    Vite is the most popular build tool for web applications, with a rich plugin
+    ecosystem.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="mostly" /></Soa.Cell>
+      <Soa.Cell col="case"
+        ><Mono>@angular/build</Mono> (application builder)</Soa.Cell
+      >
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Angular v18+ - Not a standalone Vite plugin package - Does not support
+        plugins -
+        <A href="https://angular.dev/tools/cli/build-system-migration"
+          >Build system guide</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="mostly" /></Soa.Cell>
+      <Soa.Cell col="case"
+        ><A
+          href="https://github.com/just-jeb/angular-builders/tree/master/packages/custom-esbuild#readme"
+          ><Mono>@angular-builders/custom-esbuild</Mono></A
+        ></Soa.Cell
+      >
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Adapts the application builder to use custom esbuild plugins - Not a
+        standalone Vite plugin package
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case" class="font-mono text-[13px] text-zinc-300"
+        >@analogjs/vite-plugin-angular</Soa.Cell
+      >
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Vite plugin -
+        <A
+          href="https://analogjs.org/docs/packages/vite-plugin-angular/overview"
+          >Guide</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="experimental" /></Soa.Cell>
+      <Soa.Cell col="case" class="font-mono text-[13px] text-zinc-300"
+        >@oxc-angular/vite</Soa.Cell
+      >
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Experiment for research purposes -
+        <A href="https://github.com/voidzero-dev/oxc-angular-compiler"
+          >Repository</A
+        > - <A href="https://voidzero.dev/posts/oxc-angular-compiler">Article</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.SectionHeading title="Simplify" />
+
+  <Soa.Paragraph>
+    Tools that simplify the development of Angular applications.
+  </Soa.Paragraph>
+
+  <Soa.Subheading title="Native features" spacing="tight" />
+  <Soa.Paragraph>
+    Native features allow libraries and frameworks to extend the Angular
+    platform with new capabilities through composable APIs.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">Signals</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400"> Angular v17+ </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">Context and dependency injection</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Native Angular DI system -
+        <A href="https://angular.dev/guide/di">Angular DI docs</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://gist.github.com/mgechev/1cba27ab086c567e0a29615430c99479"
+          >Selectorless</A
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Prototype only - <A href="https://github.com/angular/angular/pull/60724"
+          >angular#60724</A
+        >
+        <A href="https://github.com/angular/angular/pull/61100">#61100</A>
+        <A href="https://github.com/angular/angular/pull/61240">#61240</A> -
+        <A href="https://youtu.be/AV8DDpkbeZI?t=19"
+          >Paused in favor of AI-assisted development</A
+        ></Soa.Cell
+      >
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">Error boundaries (<Mono>@boundary</Mono>)</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://github.com/angular/angular/issues/18509"
+          >angular#18509</A
+        >
+        -
+        <A href="https://github.com/angular/angular/issues/51941"
+          >angular#51941</A
+        > - <A href="https://youtu.be/MbkjTNg2rcg?t=418"
+          >Experimental in Q3'26</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">Suspense</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://github.com/angular/angular/discussions/60120"
+          >angular#60120</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">SSR</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://angular.dev/guide/ssr">Angular SSR guide</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">SSR streaming</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        No streaming SSR APIs - Architectural limitation
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.Subheading title="Libraries" />
+  <Soa.Paragraph>
+    Libraries that support the view layer of Angular to provide utilities to
+    build full-featured applications.
+  </Soa.Paragraph>
+  <Soa.Table>
+    <Soa.Header columns={["Maturity?", "Type", "Libraries"]} />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
+      <Soa.Cell col="case">Headless components</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://angular.dev/guide/aria/overview"> Angular Aria</A> in v21+
+        -
+        <A href="https://angularprimitives.com/">Angular Primitives</A>
+        - <A href="https://www.spartan.ng/">Spartan UI brain</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
+      <Soa.Cell col="case">Forms</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://angular.dev/essentials/signal-forms"
+          >Angular Signal Forms</A
+        > - <A
+          href="https://tanstack.com/form/latest/docs/framework/angular/overview"
+          >TanStack Form</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
+      <Soa.Cell col="case">Tables</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://material.angular.dev/components/table/overview"
+          >Angular Material Table</A
+        > -
+        <A href="https://www.ag-grid.com/angular-data-grid/getting-started/"
+          >AG Grid</A
+        > -
+        <A
+          href="https://tanstack.com/table/v8/docs/framework/angular/angular-table"
+          >TanStack Table</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
+      <Soa.Cell col="case">Client-side state management</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://ngrx.io/guide/signals">ngrx/signals</A> (primary) -
+        <A href="https://ngrx.io/">NgRx ecosystem</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
+      <Soa.Cell col="case">Utility libraries</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://ngxtension.dev/">ngxtension</A>
+        - <A href="https://signality.dev/">signality</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
+      <Soa.Cell col="case">Server-side state management</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A
+          href="https://tanstack.com/query/latest/docs/framework/angular/overview"
+        >
+          TanStack Query
+        </A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
+      <Soa.Cell col="case">In-product AI</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://github.com/vercel/ai/tree/main/packages/angular"
+          ><Mono>@ai-sdk/angular</Mono></A
+        > - <A href="https://hashbrown.dev/">Hashbrown</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
+      <Soa.Cell col="case">Drag-and-drop</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://angular.dev/guide/drag-drop">Angular CDK Drag-Drop</A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="weak" /></Soa.Cell>
+      <Soa.Cell col="case">Routing</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Angular Router lacking prefetching and data loading patterns
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+
+  <Soa.Subheading title="TanStack" />
+  <Soa.Paragraph>
+    A series of framework-agnostic libraries with fantastic type safety.
+  </Soa.Paragraph>
+
+  <Soa.Table>
+    <Soa.Header columns={["Status", "Library", "Issues and Notes"]} />
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://tanstack.com/query/latest/docs/framework/angular/overview"
+          >TanStack Query</A
+        ><span class="text-zinc-500"> (experimental for Angular)</span>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Broken pending task integration (Testing and SSR) - <A
+          href="https://github.com/TanStack/query/pull/10470">#10470</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://tanstack.com/virtual/latest/docs/framework/angular/overview"
+          >TanStack Virtual</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://tanstack.com/table/latest/docs/framework/angular/overview"
+          >TanStack Table</A
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://github.com/TanStack/table/issues/5739"
+          >Missing examples (help required!)</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="experimental" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://tanstack.com/store/latest/docs/framework/angular/overview"
+          >TanStack Store</A
+        ><span class="text-zinc-500"> (alpha)</span>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Lacking support for input/model signals - <A
+          href="https://github.com/TanStack/store/pull/291"
+        >
+          #291
+        </A>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://tanstack.com/router/latest/docs"
+          >TanStack Router & Start</A
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://github.com/brandonroberts/tanstack-angular-router"
+          ><Mono>tanstack-angular-router-experimental</Mono></A
+        > -
+        <A href="https://github.com/benjavicente/router"
+          ><Mono>@benjavicente/angular-router-experimental</Mono></A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://tanstack.com/form/latest/docs/framework/angular/overview"
+          >TanStack Form</A
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Relies on Store, so has some limitations with input/model signals
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://tanstack.com/pacer/latest/docs">TanStack Pacer</A><span
+          class="text-zinc-500"
+        >
+          (beta)</span
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Issue with <Mono>injectQueueValue</Mono> - <A
+          href="https://github.com/TanStack/pacer/pull/161">#161</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="experimental" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://tanstack.com/db/latest/docs/framework/angular/overview"
+          >TanStack DB</A
+        ><span class="text-zinc-500"> (alpha)</span>
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Issue with input/model signals and missing APIs - <A
+          href="https://github.com/TanStack/db/pull/1509">#1509</A
+        >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A
+          href="https://tanstack.com/hotkeys/latest/docs/framework/angular/quick-start"
+          >TanStack Hotkeys</A
+        ><span class="text-zinc-500"> (alpha)</span>
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">
+        <A href="https://tanstack.com/ai/latest/docs">TanStack AI</A><span
+          class="text-zinc-500"
+        >
+          (alpha)</span
+        >
+      </Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        <A href="https://github.com/TanStack/ai/pull/243">#243</A>
+        (<A href="https://github.com/theVedanta/ai/tree/ng-adapter"
+          ><Mono>theVedanta/ai:ng-adapter</Mono></A
+        >)
+      </Soa.Cell>
+    </Soa.Row>
+  </Soa.Table>
+</BaseLayout>

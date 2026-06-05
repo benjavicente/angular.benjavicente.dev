@@ -1,0 +1,13 @@
+<article class="probe-component">
+  @if (open()) {
+    <ol>
+      @for (row of rows(); track row.id) {
+        <li (click)="pick()" [id]="'row-' + row.id">{{ row.name }}</li>
+      } @empty {
+        <li>none</li>
+      }
+    </ol>
+  } @else {
+    <p>closed</p>
+  }
+</article>
