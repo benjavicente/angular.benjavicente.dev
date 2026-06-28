@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "pnpm --filter website dev",
     "build": "pnpm --filter website build",
+    "deploy": "pnpm --filter website deploy",
     "formatting:test-oxfmt": "pnpm --filter @examples/formatting run test:oxfmt",
     "linting:lint": "pnpm --filter @examples/linting run lint"
   },

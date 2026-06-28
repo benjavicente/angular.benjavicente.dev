@@ -1,6 +1,13 @@
 packages:
   - "website"
   - "examples/*"
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
+  sharp: false
+  workerd: false
 catalog:
   oxfmt: ^0.44.0
   oxlint: ^1.59.0

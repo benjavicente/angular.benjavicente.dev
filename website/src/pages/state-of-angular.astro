@@ -57,7 +57,7 @@ import Mono from "../components/Mono.astro";
         ><Mono>template</Mono> in <Mono>{"@Component(...)"}</Mono></Soa.Cell
       >
       <Soa.Cell col="refs">
-        Introduced in
+        Introduced in{" "}
         <A href="https://github.com/oxc-project/oxc/pull/20676">#20676</A>
       </Soa.Cell>
     </Soa.Row>
@@ -67,7 +67,7 @@ import Mono from "../components/Mono.astro";
         ><Mono>styles</Mono> in <Mono>{"@Component(...)"}</Mono></Soa.Cell
       >
       <Soa.Cell col="refs">
-        Introduced in
+        Introduced in{" "}
         <A href="https://github.com/oxc-project/oxc/pull/20676">#20676</A>
       </Soa.Cell>
     </Soa.Row>
@@ -88,7 +88,7 @@ import Mono from "../components/Mono.astro";
       </Soa.Cell>
 
       <Soa.Cell col="refs">
-        No overrides support, see
+        No overrides support, see{" "}
         <A href="https://github.com/oxc-project/oxc/issues/17852">oxc#17852</A>
       </Soa.Cell>
     </Soa.Row>
@@ -115,7 +115,7 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="refs">
         <A href="https://oxc.rs/docs/guide/usage/linter/js-plugins.html"
           >Oxlint JS plugins</A
-        >,
+        >,{" "}
         <A
           href="https://github.com/angular-eslint/angular-eslint/discussions/2062"
           >angular-eslint#2062</A
@@ -397,25 +397,29 @@ import Mono from "../components/Mono.astro";
         <A
           href="https://oxc.rs/docs/guide/usage/linter/type-aware.html#typescript-compatibility"
           >Requires TS 7+</A
-        > - Angular does not support the new TS compiler - Angular <A
+        > - Angular does not yet support TS 7/tsgo - Angular <A
           href="https://angular.dev/reference/versions#actively-supported-versions"
           >version compatibility</A
-        > - <A href="https://github.com/angular/angular/issues/61634"
-          >angular#61634</A
+        > - Compatibility work is in the prototype stage on the <A
+          href="https://angular.dev/roadmap#developer-velocity">Angular roadmap</A
         >
       </Soa.Cell>
     </Soa.Row>
 
     <Soa.Row>
-      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="support"><Soa.Level kind="mostly" /></Soa.Cell>
       <Soa.Cell col="case">
         <A href="https://eslint.org/docs/latest/use/suppressions"
           >Bulk suppressions</A
         >
       </Soa.Cell>
       <Soa.Cell col="refs">
-        <A href="https://github.com/oxc-project/oxc/issues/10549">oxc#10549</A>
-        - <A href="https://github.com/oxc-project/oxc/pull/19328">oxc#19328</A>
+        CLI support landed in <A
+          href="https://github.com/oxc-project/oxc/pull/19328">oxc#19328</A
+        > - LSP support and the file format are still being finalized in <A
+          href="https://github.com/oxc-project/oxc/discussions/22198"
+          >oxc#22198</A
+        >
       </Soa.Cell>
     </Soa.Row>
   </Soa.Table>
@@ -434,10 +438,10 @@ import Mono from "../components/Mono.astro";
         Native <Mono>@angular/build:unit-test</Mono>
       </Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        Angular v21+ -
+        Angular -{" "}
         <A href="https://angular.dev/guide/testing/migrating-to-vitest"
           >Angular docs</A
-        > -
+        > -{" "}
         <A
           href="https://analogjs.org/docs/features/testing/overview#angular-support-for-vitest"
         >
@@ -518,15 +522,16 @@ import Mono from "../components/Mono.astro";
       </Soa.Cell>
     </Soa.Row>
     <Soa.Row>
-      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="support"><Soa.Level kind="experimental" /></Soa.Cell>
       <Soa.Cell col="case">
         Vite via <Mono>@storybook/angular-vite</Mono>
       </Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        Not merged, see
-        <A href="https://github.com/storybookjs/storybook/issues/34012"
-          >storybook#34012</A
-        > and <A href="https://github.com/storybookjs/storybook/pull/34202"
+        Official preview in Storybook 10.5 - <A
+          href="https://storybook.js.org/docs/10.5/get-started/frameworks/angular-vite"
+          >Angular with Vite docs</A
+        > - Introduced in <A
+          href="https://github.com/storybookjs/storybook/pull/34202"
           >storybook#34202</A
         >
       </Soa.Cell>
@@ -565,7 +570,7 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
       <Soa.Cell col="case">Component class</Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        Considered not viable -
+        Considered not viable -{" "}
         <A href="https://github.com/angular/angular/issues/62782"
           >angular#62782</A
         >
@@ -587,7 +592,7 @@ import Mono from "../components/Mono.astro";
       >
       <Soa.Cell col="refs" class="text-zinc-400">
         Angular v18+ - Not a standalone Vite plugin package - Does not support
-        plugins -
+        plugins -{" "}
         <A href="https://angular.dev/tools/cli/build-system-migration"
           >Build system guide</A
         >
@@ -612,7 +617,7 @@ import Mono from "../components/Mono.astro";
         >@analogjs/vite-plugin-angular</Soa.Cell
       >
       <Soa.Cell col="refs" class="text-zinc-400">
-        Vite plugin -
+        Vite plugin -{" "}
         <A
           href="https://analogjs.org/docs/packages/vite-plugin-angular/overview"
           >Guide</A
@@ -625,11 +630,23 @@ import Mono from "../components/Mono.astro";
         >@oxc-angular/vite</Soa.Cell
       >
       <Soa.Cell col="refs" class="text-zinc-400">
-        Experiment for research purposes -
+        Experiment for research purposes -{" "}
         <A href="https://github.com/voidzero-dev/oxc-angular-compiler"
           >Repository</A
         > - <A href="https://voidzero.dev/posts/oxc-angular-compiler">Article</A
         >
+      </Soa.Cell>
+    </Soa.Row>
+    <Soa.Row>
+      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="case">Official Angular Rust compiler (planned)</Soa.Cell>
+      <Soa.Cell col="refs" class="text-zinc-400">
+        Announced as coming soon by the Angular compiler lead - <A
+          href="https://x.com/synalx/status/2069647270505824302"
+          >Announcement</A
+        > - No public implementation details or preview yet; the separate <A
+          href="https://angular.dev/roadmap#developer-velocity">Angular roadmap</A
+        > item currently documents tsgo compatibility work
       </Soa.Cell>
     </Soa.Row>
   </Soa.Table>
@@ -656,7 +673,7 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="support"><Soa.Level kind="yes" /></Soa.Cell>
       <Soa.Cell col="case">Context and dependency injection</Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        Native Angular DI system -
+        Native Angular DI system -{" "}
         <A href="https://angular.dev/guide/di">Angular DI docs</A>
       </Soa.Cell>
     </Soa.Row>
@@ -671,9 +688,10 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="refs" class="text-zinc-400">
         Prototype only - <A href="https://github.com/angular/angular/pull/60724"
           >angular#60724</A
-        >
+        >{" "}
         <A href="https://github.com/angular/angular/pull/61100">#61100</A>
-        <A href="https://github.com/angular/angular/pull/61240">#61240</A> -
+        {" "}<A href="https://github.com/angular/angular/pull/61240">#61240</A>
+        {" "}-{" "}
         <A href="https://youtu.be/AV8DDpkbeZI?t=19"
           >Paused in favor of AI-assisted development</A
         ></Soa.Cell
@@ -685,11 +703,7 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="refs" class="text-zinc-400">
         <A href="https://github.com/angular/angular/issues/18509"
           >angular#18509</A
-        >
-        -
-        <A href="https://github.com/angular/angular/issues/51941"
-          >angular#51941</A
-        > - <A href="https://youtu.be/MbkjTNg2rcg?t=418"
+        >{" "}- <A href="https://youtu.be/MbkjTNg2rcg?t=418"
           >Experimental in Q3'26</A
         >
       </Soa.Cell>
@@ -730,10 +744,11 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
       <Soa.Cell col="case">Headless components</Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        <A href="https://angular.dev/guide/aria/overview"> Angular Aria</A> in v21+
-        -
+        <A href="https://angular.dev/guide/aria/overview"> Angular Aria</A>{" "}
+        -{" "}
         <A href="https://angularprimitives.com/">Angular Primitives</A>
-        - <A href="https://www.spartan.ng/">Spartan UI brain</A>
+        {" "}- <A href="https://www.radix-ng.com/">RadixNG</A>
+        {" "}- <A href="https://www.spartan.ng/">Spartan UI brain</A>
       </Soa.Cell>
     </Soa.Row>
     <Soa.Row>
@@ -754,10 +769,10 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="refs" class="text-zinc-400">
         <A href="https://material.angular.dev/components/table/overview"
           >Angular Material Table</A
-        > -
+        > -{" "}
         <A href="https://www.ag-grid.com/angular-data-grid/getting-started/"
           >AG Grid</A
-        > -
+        > -{" "}
         <A
           href="https://tanstack.com/table/v8/docs/framework/angular/angular-table"
           >TanStack Table</A
@@ -768,7 +783,8 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="support"><Soa.Level kind="strong" /></Soa.Cell>
       <Soa.Cell col="case">Client-side state management</Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        <A href="https://ngrx.io/guide/signals">ngrx/signals</A> (primary) -
+        <A href="https://ngrx.io/guide/signals">ngrx/signals</A> -
+        {" "}
         <A href="https://ngrx.io/">NgRx ecosystem</A>
       </Soa.Cell>
     </Soa.Row>
@@ -776,7 +792,7 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
       <Soa.Cell col="case">Utility libraries</Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        <A href="https://ngxtension.dev/">ngxtension</A>
+        <A href="https://ngxtension.dev/">ngxtension</A>{" "}
         - <A href="https://signality.dev/">signality</A>
       </Soa.Cell>
     </Soa.Row>
@@ -795,9 +811,7 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
       <Soa.Cell col="case">In-product AI</Soa.Cell>
       <Soa.Cell col="refs" class="text-zinc-400">
-        <A href="https://github.com/vercel/ai/tree/main/packages/angular"
-          ><Mono>@ai-sdk/angular</Mono></A
-        > - <A href="https://hashbrown.dev/">Hashbrown</A>
+        <A href="https://tanstack.com/ai/latest/docs/api/ai-angular">TanStack AI</A> - <A href="https://hashbrown.dev/">Hashbrown</A>
       </Soa.Cell>
     </Soa.Row>
     <Soa.Row>
@@ -886,10 +900,10 @@ import Mono from "../components/Mono.astro";
       <Soa.Cell col="refs" class="text-zinc-400">
         <A href="https://github.com/brandonroberts/tanstack-angular-router"
           ><Mono>tanstack-angular-router-experimental</Mono></A
-        > -
+        > -{" "}
         <A href="https://github.com/benjavicente/router"
           ><Mono>@benjavicente/angular-router-experimental</Mono></A
-        >
+        > (<A href="https://unrealworld-angular.benjavicente.dev/pizzerias">Demo</A>)
       </Soa.Cell>
     </Soa.Row>
     <Soa.Row>
@@ -907,7 +921,7 @@ import Mono from "../components/Mono.astro";
     <Soa.Row>
       <Soa.Cell col="support"><Soa.Level kind="improving" /></Soa.Cell>
       <Soa.Cell col="case">
-        <A href="https://tanstack.com/pacer/latest/docs">TanStack Pacer</A><span
+        <A href="https://tanstack.com/pacer/latest/docs">TanStack Pacer</A>{" "}<span
           class="text-zinc-500"
         >
           (beta)</span
@@ -942,19 +956,15 @@ import Mono from "../components/Mono.astro";
       </Soa.Cell>
     </Soa.Row>
     <Soa.Row>
-      <Soa.Cell col="support"><Soa.Level kind="no" /></Soa.Cell>
+      <Soa.Cell col="support"><Soa.Level kind="experimental" /></Soa.Cell>
       <Soa.Cell col="case">
-        <A href="https://tanstack.com/ai/latest/docs">TanStack AI</A><span
+        <A href="https://tanstack.com/ai/latest/docs/getting-started/quick-start-angular"
+          >TanStack AI</A
+        >{" "}<span
           class="text-zinc-500"
         >
           (alpha)</span
         >
-      </Soa.Cell>
-      <Soa.Cell col="refs" class="text-zinc-400">
-        <A href="https://github.com/TanStack/ai/pull/243">#243</A>
-        (<A href="https://github.com/theVedanta/ai/tree/ng-adapter"
-          ><Mono>theVedanta/ai:ng-adapter</Mono></A
-        >)
       </Soa.Cell>
     </Soa.Row>
   </Soa.Table>

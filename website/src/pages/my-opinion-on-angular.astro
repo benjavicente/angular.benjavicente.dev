@@ -175,6 +175,7 @@ import rawInputErrorCode from "../code/input-error.ts?raw";
 
   <p>
     The <code>count$</code> works, but the <code>onClick</code> method does not, because
+    {" "}
     <code>takeUntilDestroyed</code> requires it to run in the injection context. While
     you can pass a <code>DestroyRef</code> as an argument to remove that requirement,
     this is not obvious at a glance and can't easily be checked by static analysis.
@@ -252,12 +253,12 @@ import rawInputErrorCode from "../code/input-error.ts?raw";
     In most cases, it will create an effect that attaches per guard check and
     never detaches. It can be fixed by using the <code
       >withExperimentalAutoCleanupInjectors</code
-    >
+    >{" "}
     feature to the router and adding a provider array to that route.
   </p>
 
   <p>
-    The main issue in both situations is that dependency injection could be
+    The main issue in both situations is that dependency injection could be{" "}
     <a
       href="https://riegler.fr/blog/2025-01-08-inject-not-service-locator"
       target="_blank">abused as a service locator</a
@@ -317,7 +318,7 @@ import rawInputErrorCode from "../code/input-error.ts?raw";
     The workaround is creating computed signals, linked signals, and using
     untracked to initialize or run code just after initialization, like in an
     effect that runs once, or, if it is pure, in the computed chain. I wrote a
-    more detailed explanation in
+    more detailed explanation in{" "}
     <a
       href="https://github.com/benjavicente/tanstack-angular-store-input-examples#angular-store-example"
       target="_blank">how to deal with it here</a
@@ -349,7 +350,7 @@ import rawInputErrorCode from "../code/input-error.ts?raw";
     <li>
       Every component instance has a DOM element. This can be annoying with
       wrapper components like layouts or when extending a headless library, and
-      the layout issues this might introduce can be avoided with
+      the layout issues this might introduce can be avoided with{" "}
       <code>display: contents</code>.
     </li>
     <li>
